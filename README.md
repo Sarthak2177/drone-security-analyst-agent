@@ -12,7 +12,7 @@ $env:GROQ_API_KEY = "your-groq-api-key"
 streamlit run app.py
 ```
 
-*(Uses `GROQ_API_KEY` with Groq tool calling by default. Without a key, the app runs deterministically in Fallback mode.)*
+*(Uses `GROQ_API_KEY` with `llama-3.1-8b-instant` tool calling by default. Without a key, the app runs deterministically in Fallback mode.)*
 
 ## Running Tests & Saving Output for Your Report
 

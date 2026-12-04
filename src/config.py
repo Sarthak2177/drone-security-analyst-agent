@@ -90,7 +90,7 @@ MAX_ALT_M: float = 120.0
 SEVERITY_LEVELS: Tuple[str, ...] = ("info", "low", "medium", "high", "critical")
 
 # --- LLM Settings (Groq, deterministic fallback) ---
-GROQ_MODEL: str = "llama-3.3-70b-versatile"
+GROQ_MODEL: str = "llama-3.1-8b-instant"
 GROQ_VISION_MODEL: str = "meta-llama/llama-4-scout-17b-16e-instruct"
 GROQ_API_URL: str = "https://api.groq.com/openai/v1/chat/completions"
 LLM_TIMEOUT_SEC: int = 15
