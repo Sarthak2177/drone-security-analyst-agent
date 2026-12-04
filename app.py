@@ -309,6 +309,8 @@ def _render_tab_qa(selected_id: str) -> None:
                 tools = ", ".join(res_data["tools_used"]) if res_data["tools_used"] else "none"
                 cits = ", ".join(dict.fromkeys(res_data["citations"])) if res_data["citations"] else "none"
                 st.caption(f"Mode: `{res_data['mode']}` | Index tools: `{tools}` | Citations: {cits}")
+                if res_data.get("llm_error"):
+                    st.caption(f"Groq diagnostic: {res_data['llm_error']}")
 
 
 def _render_tab_experiment() -> None:

@@ -14,6 +14,7 @@ from typing import Any, Callable, Dict, List, Optional
 from src import config
 
 _LAST_CALL_TS: float = 0.0
+_LAST_LLM_ERROR: Optional[str] = None
 
 
 def _cache_file(prompt: str, cache_name: Optional[str] = None) -> Path:
@@ -174,26 +175,42 @@ def generate_text(
     tools: Optional[List[Callable[..., Any]]] = None,
 ) -> Optional[str]:
     """Call Groq with cache, one retry, and deterministic fallback."""
+    global _LAST_LLM_ERROR
     cached = read_cache(prompt, cache_name=cache_name)
     if cached:
+        _LAST_LLM_ERROR = None
         return cached
 
     provider = config.get_active_llm_provider()
     if not provider:
+        _LAST_LLM_ERROR = "GROQ_API_KEY is not configured"
         return None
 
     for attempt in range(2):
         try:
             key = config.get_groq_api_key()
             if not key:
+                _LAST_LLM_ERROR = "GROQ_API_KEY is not configured"
                 return None
             text = _call_groq(prompt, key, tools=tools)
             if text:
+                _LAST_LLM_ERROR = None
                 write_cache(prompt, text, cache_name=cache_name, source="groq", model=config.GROQ_MODEL)
                 return text
-        except Exception:
+            _LAST_LLM_ERROR = "Groq returned no response text"
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")[:240]
+            _LAST_LLM_ERROR = f"Groq HTTP {exc.code}: {body or exc.reason}"
             if attempt == 0:
                 time.sleep(0.5)
-            continue
+        except Exception as exc:
+            _LAST_LLM_ERROR = f"Groq request failed: {type(exc).__name__}: {str(exc)[:200]}"
+            if attempt == 0:
+                time.sleep(0.5)
 
     return None
+
+
+def get_llm_error() -> Optional[str]:
+    """Return the most recent safe Groq API error message, without exposing secrets."""
+    return _LAST_LLM_ERROR

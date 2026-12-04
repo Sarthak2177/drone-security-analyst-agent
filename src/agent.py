@@ -18,7 +18,7 @@ from src.index import (
     query_by_zone,
     search_text,
 )
-from src.llm import generate_text, read_cache
+from src.llm import generate_text, get_llm_error, read_cache
 from src.memory import EntityMemory
 from src.models import Alert
 
@@ -213,19 +213,42 @@ def answer_deterministic(
         ans, cits = _answer_objects_list(scenario_id, db_path)
         return {"answer": ans, "citations": cits, "mode": "fallback", "tools_used": ["list_objects", "get_entity_timeline"]}
 
-    # 3. Alert explanation intent ("Why was the midnight alert raised?")
+    # 3. Midnight/loitering event intent ("Show all midnight events")
+    if ("midnight" in q or "after-hours" in q) and any(p in q for p in ("show", "all", "list", "events")):
+        alerts = get_alerts(scenario_id, db_path=db_path)
+        subset = [a for a in alerts if a["rule"] in ("LOITERING", "AFTER_HOURS_PRESENCE")]
+        if not subset:
+            return {
+                "answer": "No midnight or after-hours loitering events were raised in this patrol.",
+                "citations": [],
+                "mode": "fallback",
+                "tools_used": ["get_alerts"],
+            }
+        cits = [f"Frame #{a['frame_id']} ({a['timestamp']})" for a in subset]
+        lines = [
+            f"- **[{a['severity'].upper()}] {a['rule']}** at Frame #{a['frame_id']} ({a['timestamp']}, {a['zone'].replace('_', ' ')}): {a['message']}"
+            for a in subset
+        ]
+        return {
+            "answer": "Midnight and after-hours events:\n" + "\n".join(lines),
+            "citations": cits,
+            "mode": "fallback",
+            "tools_used": ["get_alerts"],
+        }
+
+    # 4. Alert explanation intent ("Why was the midnight alert raised?")
     if any(p in q for p in ("alert", "why was", "warning", "critical", "loiter", "breach", "alarm")):
         ans, cits = _answer_alerts(scenario_id, question, db_path)
         return {"answer": ans, "citations": cits, "mode": "fallback", "tools_used": ["get_alerts"]}
 
-    # 4. Object / timeline / count intent ("Show all truck events", "When did the blue truck appear?")
+    # 5. Object / timeline / count intent ("Show all truck events", "When did the blue truck appear?")
     obj_term = _extract_object_term(q)
     if obj_term:
         count_only = any(p in q for p in ("how many", "count", "times"))
         ans, cits = _answer_object_events(scenario_id, obj_term, db_path, count_only=count_only)
         return {"answer": ans, "citations": cits, "mode": "fallback", "tools_used": ["query_by_object"]}
 
-    # 5. Time-window intent ("between 10:00 and 12:00")
+    # 6. Time-window intent ("between 10:00 and 12:00")
     times = _TIME_RE.findall(q)
     if len(times) >= 2:
         rows = query_by_time(scenario_id, times[0], times[1], db_path=db_path)
@@ -245,7 +268,7 @@ def answer_deterministic(
             "tools_used": ["query_by_time"],
         }
 
-    # 6. Zone intent
+    # 7. Zone intent
     zone = _extract_zone(q)
     if zone:
         rows = query_by_zone(scenario_id, zone, db_path=db_path)
@@ -260,7 +283,7 @@ def answer_deterministic(
             "tools_used": ["query_by_zone"],
         }
 
-    # 7. FTS5 search only for security/patrol keywords; otherwise politely state capabilities
+    # 8. FTS5 search only for security/patrol keywords; otherwise politely state capabilities
     if any(w in q for w in ("frame", "patrol", "dock", "hoodie", "vest", "keypad", "parcel", "dropbox")):
         rows = search_text(scenario_id, question, db_path=db_path)
         if rows:
@@ -371,7 +394,11 @@ def answer_question(
             "tools_used": sorted(set(called_tools)),
         }
 
-    return answer_deterministic(scenario_id, question, db_path=db_path)
+    fallback = answer_deterministic(scenario_id, question, db_path=db_path)
+    llm_error = get_llm_error()
+    if llm_error:
+        fallback["llm_error"] = llm_error
+    return fallback
 
 
 def build_fallback_summary(

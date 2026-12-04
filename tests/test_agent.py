@@ -69,6 +69,23 @@ def test_agent_answers_all_required_sample_questions(tmp_path: Path, monkeypatch
     assert "2 visits" in summary["summary"]
 
 
+def test_midnight_events_are_grounded(tmp_path: Path, monkeypatch) -> None:
+    """Explicit midnight event questions route to LOITERING/after-hours alerts."""
+    monkeypatch.setattr(config, "get_groq_api_key", lambda: None)
+    db_path = tmp_path / "midnight.db"
+
+    run_scenario(config.SCENARIOS_DIR / "01_normal_day.json", db_path=db_path)
+    no_midnight = answer_question("01_normal_day", "Show all midnight events", db_path=db_path, use_llm=False)
+    assert "No midnight" in no_midnight["answer"]
+    assert no_midnight["tools_used"] == ["get_alerts"]
+
+    run_scenario(config.SCENARIOS_DIR / "02_midnight_loiterer.json", db_path=db_path)
+    midnight = answer_question("02_midnight_loiterer", "Show all midnight events", db_path=db_path, use_llm=False)
+    assert "AFTER_HOURS_PRESENCE" in midnight["answer"]
+    assert "LOITERING" in midnight["answer"]
+    assert "Frame #2 (00:01)" in midnight["citations"]
+
+
 def test_llm_disk_cache_hit_without_api_key(tmp_path: Path, monkeypatch) -> None:
     """Cached responses in CACHE_DIR are returned even when no API key is configured."""
     monkeypatch.setattr(config, "CACHE_DIR", tmp_path)
