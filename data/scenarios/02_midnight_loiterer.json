@@ -1,0 +1,168 @@
+{
+  "scenario_id": "02_midnight_loiterer",
+  "title": "Midnight loiterer at main gate",
+  "property": "Greenfield Estate",
+  "date": "2026-03-14",
+  "frames": [
+    {
+      "frame_id": 1,
+      "timestamp": "00:00",
+      "description": "Dark driveway, main gate closed, no activity.",
+      "objects": [],
+      "telemetry": {"time": "00:00", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 30.0, "battery_pct": 92.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 2,
+      "timestamp": "00:01",
+      "description": "Person in dark hoodie standing near main gate.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_dark_hoodie",
+          "attributes": {"clothing": "dark hoodie"},
+          "zone": "main_gate",
+          "activity": "standing"
+        }
+      ],
+      "telemetry": {"time": "00:01", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 28.0, "battery_pct": 90.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 3,
+      "timestamp": "00:02",
+      "description": "Person in dark hoodie pacing slowly outside main gate.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_dark_hoodie",
+          "attributes": {"clothing": "dark hoodie"},
+          "zone": "main_gate",
+          "activity": "pacing"
+        }
+      ],
+      "telemetry": {"time": "00:02", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 26.0, "battery_pct": 88.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 4,
+      "timestamp": "00:03",
+      "description": "Person in dark hoodie lingering near main gate keypad.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_dark_hoodie",
+          "attributes": {"clothing": "dark hoodie"},
+          "zone": "main_gate",
+          "activity": "looking"
+        }
+      ],
+      "telemetry": {"time": "00:03", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 24.0, "battery_pct": 86.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 5,
+      "timestamp": "00:04",
+      "description": "Person in dark hoodie looking over main gate wall.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_dark_hoodie",
+          "attributes": {"clothing": "dark hoodie"},
+          "zone": "main_gate",
+          "activity": "standing"
+        }
+      ],
+      "telemetry": {"time": "00:04", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 22.0, "battery_pct": 84.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 6,
+      "timestamp": "00:05",
+      "description": "Person in dark hoodie crouching beside main gate post.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_dark_hoodie",
+          "attributes": {"clothing": "dark hoodie"},
+          "zone": "main_gate",
+          "activity": "crouching"
+        }
+      ],
+      "telemetry": {"time": "00:05", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 20.0, "battery_pct": 82.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 7,
+      "timestamp": "00:06",
+      "description": "Person in dark hoodie remains at main gate after spotlight flash.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_dark_hoodie",
+          "attributes": {"clothing": "dark hoodie"},
+          "zone": "main_gate",
+          "activity": "pacing"
+        }
+      ],
+      "telemetry": {"time": "00:06", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 20.0, "battery_pct": 80.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 8,
+      "timestamp": "00:07",
+      "description": "Person in dark hoodie walking away down the street; main gate clear.",
+      "objects": [],
+      "telemetry": {"time": "00:07", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 22.0, "battery_pct": 78.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 9,
+      "timestamp": "00:08",
+      "description": "Main gate perimeter verified clear under floodlights.",
+      "objects": [],
+      "telemetry": {"time": "00:08", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 76.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 10,
+      "timestamp": "00:09",
+      "description": "Drone sweeping driveway; no vehicles or persons observed.",
+      "objects": [],
+      "telemetry": {"time": "00:09", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 28.0, "battery_pct": 74.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 11,
+      "timestamp": "00:10",
+      "description": "Garage doors locked and quiet.",
+      "objects": [],
+      "telemetry": {"time": "00:10", "zone": "garage", "lat": 18.5208, "lon": 73.8571, "altitude_m": 28.0, "battery_pct": 72.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 12,
+      "timestamp": "00:11",
+      "description": "Backyard dark and undisturbed.",
+      "objects": [],
+      "telemetry": {"time": "00:11", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 28.0, "battery_pct": 70.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 13,
+      "timestamp": "00:12",
+      "description": "Perimeter fence thermal scan shows no breach.",
+      "objects": [],
+      "telemetry": {"time": "00:12", "zone": "perimeter_fence", "lat": 18.5212, "lon": 73.8575, "altitude_m": 30.0, "battery_pct": 68.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 14,
+      "timestamp": "00:13",
+      "description": "Follow-up check at main gate confirms area remains clear.",
+      "objects": [],
+      "telemetry": {"time": "00:13", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 26.0, "battery_pct": 66.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 15,
+      "timestamp": "00:14",
+      "description": "Drone returning toward dock after midnight incident sweep.",
+      "objects": [],
+      "telemetry": {"time": "00:14", "zone": "driveway", "lat": 18.5205, "lon": 73.8566, "altitude_m": 18.0, "battery_pct": 64.0, "dock_status": "returning"}
+    },
+    {
+      "frame_id": 16,
+      "timestamp": "00:15",
+      "description": "Drone docked safely on landing pad.",
+      "objects": [],
+      "telemetry": {"time": "00:15", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 63.0, "dock_status": "docked"}
+    }
+  ]
+}

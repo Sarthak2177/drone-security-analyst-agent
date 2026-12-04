@@ -1,0 +1,120 @@
+{
+  "scenario_id": "03_low_battery_altitude",
+  "title": "Low battery, altitude spike, and off-path telemetry",
+  "property": "Greenfield Estate",
+  "date": "2026-03-14",
+  "frames": [
+    {
+      "frame_id": 1,
+      "timestamp": "14:00",
+      "description": "Afternoon patrol launched from dock with low reserve battery.",
+      "objects": [],
+      "telemetry": {"time": "14:00", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 15.0, "battery_pct": 34.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 2,
+      "timestamp": "14:01",
+      "description": "Main gate clear under sunny afternoon skies.",
+      "objects": [],
+      "telemetry": {"time": "14:01", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 28.0, "battery_pct": 29.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 3,
+      "timestamp": "14:02",
+      "description": "Driveway clear; steady flight toward garage.",
+      "objects": [],
+      "telemetry": {"time": "14:02", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 32.0, "battery_pct": 25.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 4,
+      "timestamp": "14:03",
+      "description": "Garage roof and apron empty.",
+      "objects": [],
+      "telemetry": {"time": "14:03", "zone": "garage", "lat": 18.5208, "lon": 73.8571, "altitude_m": 35.0, "battery_pct": 21.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 5,
+      "timestamp": "14:04",
+      "description": "Strong updraft pushes drone high above backyard tree line.",
+      "objects": [],
+      "telemetry": {"time": "14:04", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 135.0, "battery_pct": 20.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 6,
+      "timestamp": "14:05",
+      "description": "Drone descends over perimeter fence as battery dips below 20 percent.",
+      "objects": [],
+      "telemetry": {"time": "14:05", "zone": "perimeter_fence", "lat": 18.5212, "lon": 73.8575, "altitude_m": 40.0, "battery_pct": 18.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 7,
+      "timestamp": "14:06",
+      "description": "Crosswind pushes drone slightly outside patrol path over outer perimeter.",
+      "objects": [],
+      "telemetry": {"time": "14:06", "zone": "outer_perimeter", "lat": 18.5219, "lon": 73.8584, "altitude_m": 36.0, "battery_pct": 15.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 8,
+      "timestamp": "14:07",
+      "description": "Drone corrects course back onto perimeter fence.",
+      "objects": [],
+      "telemetry": {"time": "14:07", "zone": "perimeter_fence", "lat": 18.5212, "lon": 73.8575, "altitude_m": 30.0, "battery_pct": 13.0, "dock_status": "returning"}
+    },
+    {
+      "frame_id": 9,
+      "timestamp": "14:08",
+      "description": "Returning across backyard; battery approaching critical reserve.",
+      "objects": [],
+      "telemetry": {"time": "14:08", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 24.0, "battery_pct": 11.0, "dock_status": "returning"}
+    },
+    {
+      "frame_id": 10,
+      "timestamp": "14:09",
+      "description": "Final approach over driveway with critically low battery.",
+      "objects": [],
+      "telemetry": {"time": "14:09", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 16.0, "battery_pct": 9.0, "dock_status": "returning"}
+    },
+    {
+      "frame_id": 11,
+      "timestamp": "14:10",
+      "description": "Emergency auto-landing completed at charging dock.",
+      "objects": [],
+      "telemetry": {"time": "14:10", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 8.0, "dock_status": "docked"}
+    },
+    {
+      "frame_id": 12,
+      "timestamp": "14:11",
+      "description": "Drone docked and charging rapidly on contact pad.",
+      "objects": [],
+      "telemetry": {"time": "14:11", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 12.0, "dock_status": "docked"}
+    },
+    {
+      "frame_id": 13,
+      "timestamp": "14:12",
+      "description": "Drone remains docked; battery charging steadily.",
+      "objects": [],
+      "telemetry": {"time": "14:12", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 18.0, "dock_status": "docked"}
+    },
+    {
+      "frame_id": 14,
+      "timestamp": "14:13",
+      "description": "Drone docked; battery recovered above low-warning threshold.",
+      "objects": [],
+      "telemetry": {"time": "14:13", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 24.0, "dock_status": "docked"}
+    },
+    {
+      "frame_id": 15,
+      "timestamp": "14:14",
+      "description": "Drone docked and charging; systems nominal.",
+      "objects": [],
+      "telemetry": {"time": "14:14", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 30.0, "dock_status": "docked"}
+    },
+    {
+      "frame_id": 16,
+      "timestamp": "14:15",
+      "description": "Drone docked; ready for recharge completion.",
+      "objects": [],
+      "telemetry": {"time": "14:15", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 36.0, "dock_status": "docked"}
+    }
+  ]
+}

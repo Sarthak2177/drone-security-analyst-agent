@@ -1,0 +1,152 @@
+{
+  "scenario_id": "06_daytime_loiterer_no_vehicle",
+  "title": "Daytime loiterer at main gate without vehicle",
+  "property": "Greenfield Estate",
+  "date": "2026-03-14",
+  "frames": [
+    {
+      "frame_id": 1,
+      "timestamp": "15:00",
+      "description": "Drone launches from dock for mid-afternoon patrol.",
+      "objects": [],
+      "telemetry": {"time": "15:00", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 15.0, "battery_pct": 94.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 2,
+      "timestamp": "15:01",
+      "description": "Main gate closed and clear in afternoon sunlight.",
+      "objects": [],
+      "telemetry": {"time": "15:01", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 92.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 3,
+      "timestamp": "15:02",
+      "description": "Unidentified person in red cap standing alone near main gate.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_red_cap",
+          "attributes": {"clothing": "red cap and grey shirt"},
+          "zone": "main_gate",
+          "activity": "standing"
+        }
+      ],
+      "telemetry": {"time": "15:02", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 90.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 4,
+      "timestamp": "15:03",
+      "description": "Person in red cap pacing back and forth by main gate keypad with no vehicle nearby.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_red_cap",
+          "attributes": {"clothing": "red cap and grey shirt"},
+          "zone": "main_gate",
+          "activity": "pacing"
+        }
+      ],
+      "telemetry": {"time": "15:03", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 24.0, "battery_pct": 88.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 5,
+      "timestamp": "15:04",
+      "description": "Person in red cap peering through main gate bars.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_red_cap",
+          "attributes": {"clothing": "red cap and grey shirt"},
+          "zone": "main_gate",
+          "activity": "looking"
+        }
+      ],
+      "telemetry": {"time": "15:04", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 22.0, "battery_pct": 86.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 6,
+      "timestamp": "15:05",
+      "description": "Person in red cap still crouching near main gate intercom post.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_red_cap",
+          "attributes": {"clothing": "red cap and grey shirt"},
+          "zone": "main_gate",
+          "activity": "crouching"
+        }
+      ],
+      "telemetry": {"time": "15:05", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 20.0, "battery_pct": 84.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 7,
+      "timestamp": "15:06",
+      "description": "Person in red cap walks away from main gate onto public sidewalk.",
+      "objects": [],
+      "telemetry": {"time": "15:06", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 22.0, "battery_pct": 82.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 8,
+      "timestamp": "15:07",
+      "description": "Main gate clear; no damage observed on keypad.",
+      "objects": [],
+      "telemetry": {"time": "15:07", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 24.0, "battery_pct": 80.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 9,
+      "timestamp": "15:08",
+      "description": "Driveway empty.",
+      "objects": [],
+      "telemetry": {"time": "15:08", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 26.0, "battery_pct": 78.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 10,
+      "timestamp": "15:09",
+      "description": "Garage exterior quiet.",
+      "objects": [],
+      "telemetry": {"time": "15:09", "zone": "garage", "lat": 18.5208, "lon": 73.8571, "altitude_m": 26.0, "battery_pct": 76.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 11,
+      "timestamp": "15:10",
+      "description": "Backyard patio and lawn clear.",
+      "objects": [],
+      "telemetry": {"time": "15:10", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 26.0, "battery_pct": 74.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 12,
+      "timestamp": "15:11",
+      "description": "Perimeter fence check shows no tampering.",
+      "objects": [],
+      "telemetry": {"time": "15:11", "zone": "perimeter_fence", "lat": 18.5212, "lon": 73.8575, "altitude_m": 28.0, "battery_pct": 72.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 13,
+      "timestamp": "15:12",
+      "description": "Second pass over main gate confirms area remains clear.",
+      "objects": [],
+      "telemetry": {"time": "15:12", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 70.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 14,
+      "timestamp": "15:13",
+      "description": "Driveway clear as patrol wraps up.",
+      "objects": [],
+      "telemetry": {"time": "15:13", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 22.0, "battery_pct": 68.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 15,
+      "timestamp": "15:14",
+      "description": "Drone returning to dock.",
+      "objects": [],
+      "telemetry": {"time": "15:14", "zone": "driveway", "lat": 18.5205, "lon": 73.8566, "altitude_m": 16.0, "battery_pct": 66.0, "dock_status": "returning"}
+    },
+    {
+      "frame_id": 16,
+      "timestamp": "15:15",
+      "description": "Drone docked on charging pad.",
+      "objects": [],
+      "telemetry": {"time": "15:15", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 65.0, "dock_status": "docked"}
+    }
+  ]
+}

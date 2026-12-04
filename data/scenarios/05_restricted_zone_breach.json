@@ -1,0 +1,152 @@
+{
+  "scenario_id": "05_restricted_zone_breach",
+  "title": "Nighttime breach in server room and fuel store",
+  "property": "Greenfield Estate",
+  "date": "2026-03-14",
+  "frames": [
+    {
+      "frame_id": 1,
+      "timestamp": "23:10",
+      "description": "Night patrol launched from dock; yard dark and quiet.",
+      "objects": [],
+      "telemetry": {"time": "23:10", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 15.0, "battery_pct": 94.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 2,
+      "timestamp": "23:11",
+      "description": "Main gate closed; exterior lighting normal.",
+      "objects": [],
+      "telemetry": {"time": "23:11", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 28.0, "battery_pct": 92.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 3,
+      "timestamp": "23:12",
+      "description": "Perimeter fence check shows no activity along outer wall.",
+      "objects": [],
+      "telemetry": {"time": "23:12", "zone": "perimeter_fence", "lat": 18.5212, "lon": 73.8575, "altitude_m": 28.0, "battery_pct": 90.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 4,
+      "timestamp": "23:13",
+      "description": "Unknown person in black jacket spotted entering restricted server room annex.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_black_jacket",
+          "attributes": {"clothing": "black jacket"},
+          "zone": "server_room",
+          "activity": "entering"
+        }
+      ],
+      "telemetry": {"time": "23:13", "zone": "perimeter_fence", "lat": 18.5211, "lon": 73.8572, "altitude_m": 24.0, "battery_pct": 88.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 5,
+      "timestamp": "23:14",
+      "description": "Person in black jacket inspecting door lock inside server room vestibule.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_black_jacket",
+          "attributes": {"clothing": "black jacket"},
+          "zone": "server_room",
+          "activity": "tampering"
+        }
+      ],
+      "telemetry": {"time": "23:14", "zone": "perimeter_fence", "lat": 18.5211, "lon": 73.8572, "altitude_m": 22.0, "battery_pct": 86.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 6,
+      "timestamp": "23:15",
+      "description": "Server room entrance clear after audible drone siren.",
+      "objects": [],
+      "telemetry": {"time": "23:15", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 24.0, "battery_pct": 84.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 7,
+      "timestamp": "23:16",
+      "description": "Backyard dark; searching adjacent service lanes.",
+      "objects": [],
+      "telemetry": {"time": "23:16", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 26.0, "battery_pct": 82.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 8,
+      "timestamp": "23:17",
+      "description": "Garage bay closed and secure.",
+      "objects": [],
+      "telemetry": {"time": "23:17", "zone": "garage", "lat": 18.5208, "lon": 73.8571, "altitude_m": 26.0, "battery_pct": 80.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 9,
+      "timestamp": "23:18",
+      "description": "Unrecognized black sedan parked with headlights off beside restricted fuel store.",
+      "objects": [
+        {
+          "type": "vehicle",
+          "label": "black_sedan",
+          "attributes": {"color": "black", "make": "Unknown", "model": "Sedan"},
+          "zone": "fuel_store",
+          "activity": "idling"
+        }
+      ],
+      "telemetry": {"time": "23:18", "zone": "perimeter_fence", "lat": 18.5214, "lon": 73.8578, "altitude_m": 24.0, "battery_pct": 78.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 10,
+      "timestamp": "23:19",
+      "description": "Black sedan reversing away from fuel store apron.",
+      "objects": [
+        {
+          "type": "vehicle",
+          "label": "black_sedan",
+          "attributes": {"color": "black", "make": "Unknown", "model": "Sedan"},
+          "zone": "fuel_store",
+          "activity": "exiting"
+        }
+      ],
+      "telemetry": {"time": "23:19", "zone": "perimeter_fence", "lat": 18.5214, "lon": 73.8578, "altitude_m": 24.0, "battery_pct": 76.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 11,
+      "timestamp": "23:20",
+      "description": "Driveway lights activated; vehicle no longer near fuel store.",
+      "objects": [],
+      "telemetry": {"time": "23:20", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 25.0, "battery_pct": 74.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 12,
+      "timestamp": "23:21",
+      "description": "Main gate closed; exterior road empty.",
+      "objects": [],
+      "telemetry": {"time": "23:21", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 72.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 13,
+      "timestamp": "23:22",
+      "description": "Secondary sweep of backyard and server room exterior clear.",
+      "objects": [],
+      "telemetry": {"time": "23:22", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 28.0, "battery_pct": 70.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 14,
+      "timestamp": "23:23",
+      "description": "Secondary sweep of perimeter fence near fuel store clear.",
+      "objects": [],
+      "telemetry": {"time": "23:23", "zone": "perimeter_fence", "lat": 18.5212, "lon": 73.8575, "altitude_m": 28.0, "battery_pct": 68.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 15,
+      "timestamp": "23:24",
+      "description": "Drone returning to dock after breach verification.",
+      "objects": [],
+      "telemetry": {"time": "23:24", "zone": "driveway", "lat": 18.5205, "lon": 73.8566, "altitude_m": 18.0, "battery_pct": 66.0, "dock_status": "returning"}
+    },
+    {
+      "frame_id": 16,
+      "timestamp": "23:25",
+      "description": "Drone docked safely on landing pad.",
+      "objects": [],
+      "telemetry": {"time": "23:25", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 65.0, "dock_status": "docked"}
+    }
+  ]
+}

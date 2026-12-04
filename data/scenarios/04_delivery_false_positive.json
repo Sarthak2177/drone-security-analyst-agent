@@ -1,0 +1,180 @@
+{
+  "scenario_id": "04_delivery_false_positive",
+  "title": "Daytime courier delivery at main gate (no false alert)",
+  "property": "Greenfield Estate",
+  "date": "2026-03-14",
+  "frames": [
+    {
+      "frame_id": 1,
+      "timestamp": "11:00",
+      "description": "Drone launches from dock for late-morning patrol.",
+      "objects": [],
+      "telemetry": {"time": "11:00", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 15.0, "battery_pct": 95.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 2,
+      "timestamp": "11:01",
+      "description": "Driveway empty in clear midday daylight.",
+      "objects": [],
+      "telemetry": {"time": "11:01", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 25.0, "battery_pct": 93.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 3,
+      "timestamp": "11:02",
+      "description": "Garage apron clear.",
+      "objects": [],
+      "telemetry": {"time": "11:02", "zone": "garage", "lat": 18.5208, "lon": 73.8571, "altitude_m": 25.0, "battery_pct": 91.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 4,
+      "timestamp": "11:03",
+      "description": "Main gate closed; street traffic light.",
+      "objects": [],
+      "telemetry": {"time": "11:03", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 89.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 5,
+      "timestamp": "11:04",
+      "description": "Brown delivery van parked at main gate while courier in brown uniform steps out with a parcel.",
+      "objects": [
+        {
+          "type": "vehicle",
+          "label": "brown_delivery_van",
+          "attributes": {"color": "brown", "make": "Mercedes", "model": "Sprinter"},
+          "zone": "main_gate",
+          "activity": "parked"
+        },
+        {
+          "type": "person",
+          "label": "person_courier_uniform",
+          "attributes": {"clothing": "brown courier uniform"},
+          "zone": "main_gate",
+          "activity": "delivering"
+        }
+      ],
+      "telemetry": {"time": "11:04", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 87.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 6,
+      "timestamp": "11:05",
+      "description": "Courier in brown uniform places parcel in main gate dropbox beside brown delivery van.",
+      "objects": [
+        {
+          "type": "vehicle",
+          "label": "brown_delivery_van",
+          "attributes": {"color": "brown", "make": "Mercedes", "model": "Sprinter"},
+          "zone": "main_gate",
+          "activity": "parked"
+        },
+        {
+          "type": "person",
+          "label": "person_courier_uniform",
+          "attributes": {"clothing": "brown courier uniform"},
+          "zone": "main_gate",
+          "activity": "delivering"
+        }
+      ],
+      "telemetry": {"time": "11:05", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 85.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 7,
+      "timestamp": "11:06",
+      "description": "Courier in brown uniform scans clipboard beside brown delivery van at main gate.",
+      "objects": [
+        {
+          "type": "vehicle",
+          "label": "brown_delivery_van",
+          "attributes": {"color": "brown", "make": "Mercedes", "model": "Sprinter"},
+          "zone": "main_gate",
+          "activity": "parked"
+        },
+        {
+          "type": "person",
+          "label": "person_courier_uniform",
+          "attributes": {"clothing": "brown courier uniform"},
+          "zone": "main_gate",
+          "activity": "scanning_parcel"
+        }
+      ],
+      "telemetry": {"time": "11:06", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 83.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 8,
+      "timestamp": "11:07",
+      "description": "Courier in brown uniform walks back to brown delivery van after securing parcel at main gate.",
+      "objects": [
+        {
+          "type": "vehicle",
+          "label": "brown_delivery_van",
+          "attributes": {"color": "brown", "make": "Mercedes", "model": "Sprinter"},
+          "zone": "main_gate",
+          "activity": "parked"
+        },
+        {
+          "type": "person",
+          "label": "person_courier_uniform",
+          "attributes": {"clothing": "brown courier uniform"},
+          "zone": "main_gate",
+          "activity": "walking"
+        }
+      ],
+      "telemetry": {"time": "11:07", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 81.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 9,
+      "timestamp": "11:08",
+      "description": "Courier and brown delivery van have departed; parcel resting in dropbox at main gate.",
+      "objects": [],
+      "telemetry": {"time": "11:08", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 26.0, "battery_pct": 79.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 10,
+      "timestamp": "11:09",
+      "description": "Driveway clear; no unauthorized entry.",
+      "objects": [],
+      "telemetry": {"time": "11:09", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 26.0, "battery_pct": 77.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 11,
+      "timestamp": "11:10",
+      "description": "Backyard lawn clear.",
+      "objects": [],
+      "telemetry": {"time": "11:10", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 28.0, "battery_pct": 75.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 12,
+      "timestamp": "11:11",
+      "description": "Perimeter fence east sector clear.",
+      "objects": [],
+      "telemetry": {"time": "11:11", "zone": "perimeter_fence", "lat": 18.5212, "lon": 73.8575, "altitude_m": 28.0, "battery_pct": 73.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 13,
+      "timestamp": "11:12",
+      "description": "Garage area quiet.",
+      "objects": [],
+      "telemetry": {"time": "11:12", "zone": "garage", "lat": 18.5208, "lon": 73.8571, "altitude_m": 25.0, "battery_pct": 71.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 14,
+      "timestamp": "11:13",
+      "description": "Final pass over main gate confirms gate secured.",
+      "objects": [],
+      "telemetry": {"time": "11:13", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 24.0, "battery_pct": 69.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 15,
+      "timestamp": "11:14",
+      "description": "Drone returning to charging dock.",
+      "objects": [],
+      "telemetry": {"time": "11:14", "zone": "driveway", "lat": 18.5205, "lon": 73.8566, "altitude_m": 18.0, "battery_pct": 67.0, "dock_status": "returning"}
+    },
+    {
+      "frame_id": 16,
+      "timestamp": "11:15",
+      "description": "Drone docked after routine morning delivery check.",
+      "objects": [],
+      "telemetry": {"time": "11:15", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 66.0, "dock_status": "docked"}
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "scenario_id": "01_normal_day",
+  "title": "Normal day patrol with repeat Ford F150",
+  "property": "Greenfield Estate",
+  "date": "2026-03-14",
+  "frames": [
+    {
+      "frame_id": 1,
+      "timestamp": "08:12",
+      "description": "Drone undocked for morning property patrol; dock area clear.",
+      "objects": [],
+      "telemetry": {"time": "08:12", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 12.0, "battery_pct": 98.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 2,
+      "timestamp": "08:13",
+      "description": "Main gate closed and unobstructed in bright morning light.",
+      "objects": [],
+      "telemetry": {"time": "08:13", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 25.0, "battery_pct": 96.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 3,
+      "timestamp": "08:14",
+      "description": "Empty asphalt driveway leading toward the residential garage.",
+      "objects": [],
+      "telemetry": {"time": "08:14", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 25.0, "battery_pct": 94.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 4,
+      "timestamp": "08:15",
+      "description": "Blue Ford F150 pickup truck pulling into the garage bay.",
+      "objects": [
+        {
+          "type": "vehicle",
+          "label": "blue_ford_f150",
+          "attributes": {"color": "blue", "make": "Ford", "model": "F150"},
+          "zone": "garage",
+          "activity": "entering"
+        }
+      ],
+      "telemetry": {"time": "08:15", "zone": "garage", "lat": 18.5208, "lon": 73.8571, "altitude_m": 22.0, "battery_pct": 92.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 5,
+      "timestamp": "08:45",
+      "description": "Perimeter fence intact along the north boundary; no movement.",
+      "objects": [],
+      "telemetry": {"time": "08:45", "zone": "perimeter_fence", "lat": 18.5212, "lon": 73.8575, "altitude_m": 30.0, "battery_pct": 89.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 6,
+      "timestamp": "09:29",
+      "description": "Backyard lawn and patio quiet prior to scheduled landscaping.",
+      "objects": [],
+      "telemetry": {"time": "09:29", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 24.0, "battery_pct": 86.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 7,
+      "timestamp": "09:30",
+      "description": "Gardener in green vest trimming hedges along the backyard border.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_green_vest",
+          "attributes": {"clothing": "green vest"},
+          "zone": "backyard",
+          "activity": "gardening"
+        }
+      ],
+      "telemetry": {"time": "09:30", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 24.0, "battery_pct": 84.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 8,
+      "timestamp": "09:31",
+      "description": "Gardener in green vest sweeping clippings near the backyard shed.",
+      "objects": [
+        {
+          "type": "person",
+          "label": "person_green_vest",
+          "attributes": {"clothing": "green vest"},
+          "zone": "backyard",
+          "activity": "gardening"
+        }
+      ],
+      "telemetry": {"time": "09:31", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 24.0, "battery_pct": 82.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 9,
+      "timestamp": "09:32",
+      "description": "Backyard clear after gardener finishes maintenance.",
+      "objects": [],
+      "telemetry": {"time": "09:32", "zone": "backyard", "lat": 18.5210, "lon": 73.8565, "altitude_m": 25.0, "battery_pct": 80.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 10,
+      "timestamp": "10:29",
+      "description": "Main gate open slightly; driveway clear ahead of mid-morning traffic.",
+      "objects": [],
+      "telemetry": {"time": "10:29", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 26.0, "battery_pct": 77.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 11,
+      "timestamp": "10:30",
+      "description": "White delivery van stopped briefly at main gate intercom.",
+      "objects": [
+        {
+          "type": "vehicle",
+          "label": "white_sprinter_van",
+          "attributes": {"color": "white", "make": "Mercedes", "model": "Sprinter"},
+          "zone": "main_gate",
+          "activity": "delivering"
+        }
+      ],
+      "telemetry": {"time": "10:30", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 26.0, "battery_pct": 75.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 12,
+      "timestamp": "10:31",
+      "description": "Main gate closed; delivery van has departed onto the road.",
+      "objects": [],
+      "telemetry": {"time": "10:31", "zone": "main_gate", "lat": 18.5204, "lon": 73.8567, "altitude_m": 26.0, "battery_pct": 73.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 13,
+      "timestamp": "11:58",
+      "description": "Driveway empty during midday sweep.",
+      "objects": [],
+      "telemetry": {"time": "11:58", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 28.0, "battery_pct": 70.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 14,
+      "timestamp": "11:59",
+      "description": "Garage door rolling open; interior bay empty.",
+      "objects": [],
+      "telemetry": {"time": "11:59", "zone": "garage", "lat": 18.5208, "lon": 73.8571, "altitude_m": 22.0, "battery_pct": 68.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 15,
+      "timestamp": "12:00",
+      "description": "Blue Ford F150 returning and parking at garage.",
+      "objects": [
+        {
+          "type": "vehicle",
+          "label": "blue_ford_f150",
+          "attributes": {"color": "blue", "make": "Ford", "model": "F150"},
+          "zone": "garage",
+          "activity": "parking"
+        }
+      ],
+      "telemetry": {"time": "12:00", "zone": "garage", "lat": 18.5208, "lon": 73.8571, "altitude_m": 22.0, "battery_pct": 66.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 16,
+      "timestamp": "14:00",
+      "description": "Afternoon sweep along the perimeter fence; everything secure.",
+      "objects": [],
+      "telemetry": {"time": "14:00", "zone": "perimeter_fence", "lat": 18.5212, "lon": 73.8575, "altitude_m": 30.0, "battery_pct": 60.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 17,
+      "timestamp": "16:30",
+      "description": "Final afternoon check over driveway; no activity.",
+      "objects": [],
+      "telemetry": {"time": "16:30", "zone": "driveway", "lat": 18.5206, "lon": 73.8569, "altitude_m": 25.0, "battery_pct": 54.0, "dock_status": "airborne"}
+    },
+    {
+      "frame_id": 18,
+      "timestamp": "17:00",
+      "description": "Drone landed on charging dock at end of daytime patrol.",
+      "objects": [],
+      "telemetry": {"time": "17:00", "zone": "dock", "lat": 18.5201, "lon": 73.8562, "altitude_m": 0.0, "battery_pct": 52.0, "dock_status": "docked"}
+    }
+  ]
+}
