@@ -1,4 +1,4 @@
-"""LLM wrapper supporting Groq (REST + tool calling) and Gemini with disk cache and fallback."""
+"""LLM wrapper supporting Groq REST/tool calling and deterministic fallback."""
 
 from __future__ import annotations
 
@@ -168,39 +168,12 @@ def _call_groq(
     return None
 
 
-def _call_gemini(
-    prompt: str,
-    api_key: str,
-    tools: Optional[List[Callable[..., Any]]] = None,
-) -> Optional[str]:
-    """Call Google Gemini Flash via google-genai SDK."""
-    from google import genai
-    from google.genai import types
-
-    _respect_rate_limit()
-    client = genai.Client(
-        api_key=api_key,
-        http_options=types.HttpOptions(timeout=config.LLM_TIMEOUT_SEC * 1000),
-    )
-    gen_config = types.GenerateContentConfig(
-        temperature=0.2,
-        tools=tools or None,
-    )
-    resp = client.models.generate_content(
-        model=config.GEMINI_MODEL,
-        contents=prompt,
-        config=gen_config,
-    )
-    text = (getattr(resp, "text", None) or "").strip()
-    return text or None
-
-
 def generate_text(
     prompt: str,
     cache_name: Optional[str] = None,
     tools: Optional[List[Callable[..., Any]]] = None,
 ) -> Optional[str]:
-    """Call active LLM provider (Groq preferred, then Gemini) with cache, 1 retry, and None fallback."""
+    """Call Groq with cache, one retry, and deterministic fallback."""
     cached = read_cache(prompt, cache_name=cache_name)
     if cached:
         return cached
@@ -211,21 +184,12 @@ def generate_text(
 
     for attempt in range(2):
         try:
-            if provider == "groq":
-                key = config.get_groq_api_key()
-                if not key:
-                    return None
-                text = _call_groq(prompt, key, tools=tools)
-                model_name = config.GROQ_MODEL
-            else:
-                key = config.get_gemini_api_key()
-                if not key:
-                    return None
-                text = _call_gemini(prompt, key, tools=tools)
-                model_name = config.GEMINI_MODEL
-
+            key = config.get_groq_api_key()
+            if not key:
+                return None
+            text = _call_groq(prompt, key, tools=tools)
             if text:
-                write_cache(prompt, text, cache_name=cache_name, source=provider, model=model_name)
+                write_cache(prompt, text, cache_name=cache_name, source="groq", model=config.GROQ_MODEL)
                 return text
         except Exception:
             if attempt == 0:

@@ -13,9 +13,7 @@ from src.pipeline import run_scenario
 
 def test_agent_answers_objects_question_without_llm(tmp_path: Path, monkeypatch) -> None:
     """Agent answers 'What objects were in the video?' with citations and no API key."""
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
-    monkeypatch.setattr(config, "get_gemini_api_key", lambda: None)
     monkeypatch.setattr(config, "get_groq_api_key", lambda: None)
 
     db_path = tmp_path / "agent.db"
@@ -31,7 +29,6 @@ def test_agent_answers_objects_question_without_llm(tmp_path: Path, monkeypatch)
 
 def test_agent_answers_all_required_sample_questions(tmp_path: Path, monkeypatch) -> None:
     """Agent answers truck, blue truck, midnight alert, and battery questions grounded in index."""
-    monkeypatch.setattr(config, "get_gemini_api_key", lambda: None)
     monkeypatch.setattr(config, "get_groq_api_key", lambda: None)
     db_path = tmp_path / "agent.db"
 
@@ -75,7 +72,7 @@ def test_agent_answers_all_required_sample_questions(tmp_path: Path, monkeypatch
 def test_llm_disk_cache_hit_without_api_key(tmp_path: Path, monkeypatch) -> None:
     """Cached responses in CACHE_DIR are returned even when no API key is configured."""
     monkeypatch.setattr(config, "CACHE_DIR", tmp_path)
-    monkeypatch.setattr(config, "get_gemini_api_key", lambda: None)
+    monkeypatch.setattr(config, "get_groq_api_key", lambda: None)
 
     prompt = "Summarize test patrol."
     assert read_cache(prompt) is None
@@ -101,7 +98,6 @@ def test_groq_tool_calling_and_fallback(tmp_path: Path, monkeypatch) -> None:
     """Groq provider executes tool calls against SQLite and falls back cleanly on API error."""
     monkeypatch.setattr(config, "CACHE_DIR", tmp_path / "cache")
     monkeypatch.setattr(config, "get_groq_api_key", lambda: "gsk_test_key")
-    monkeypatch.setattr(config, "get_gemini_api_key", lambda: None)
     monkeypatch.setattr(config, "LLM_SLEEP_SEC", 0.0)
 
     db_path = tmp_path / "groq.db"

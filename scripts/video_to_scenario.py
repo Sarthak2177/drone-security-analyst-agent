@@ -1,16 +1,18 @@
-"""OFFLINE script: extract 1-fps keyframes from a video, describe with Gemini, and export scenario JSON.
+"""OFFLINE script: extract 1-fps keyframes from a video, describe with Groq vision, and export scenario JSON.
 
-Requires dev dependencies (`pip install -r requirements-dev.txt`) and `GEMINI_API_KEY`.
+Requires dev dependencies (`pip install -r requirements-dev.txt`) and `GROQ_API_KEY`.
 Never imported or executed by the deployed Streamlit app.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import sys
 import time
+import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -39,20 +41,17 @@ def _mean_frame_diff(prev_gray: np.ndarray, curr_gray: np.ndarray) -> float:
     return float(np.mean(cv2.absdiff(prev_gray, curr_gray)))
 
 
-def _describe_frame_with_gemini(jpeg_bytes: bytes, zone_hint: str) -> Dict[str, Any]:
-    """Call Gemini Vision on one JPEG frame with disk cache and strict JSON schema prompt."""
+def _describe_frame_with_groq(jpeg_bytes: bytes, zone_hint: str) -> Dict[str, Any]:
+    """Call Groq vision on one JPEG frame with disk cache and strict JSON output."""
     digest = hashlib.sha256(jpeg_bytes).hexdigest()[:16]
     cache_path = config.CACHE_DIR / f"video_frame_{digest}.json"
     config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
     if cache_path.exists():
         return json.loads(cache_path.read_text(encoding="utf-8"))
 
-    api_key = config.get_gemini_api_key()
+    api_key = config.get_groq_api_key()
     if not api_key:
-        raise RuntimeError("GEMINI_API_KEY must be set to analyse real video frames.")
-
-    from google import genai
-    from google.genai import types
+        raise RuntimeError("GROQ_API_KEY must be set to analyse real video frames.")
 
     prompt = (
         "Analyze this drone security frame and return STRICT JSON ONLY (no markdown fences) with keys:\n"
@@ -63,21 +62,39 @@ def _describe_frame_with_gemini(jpeg_bytes: bytes, zone_hint: str) -> Dict[str, 
         f'"zone": one of {list(config.VALID_ZONES)} (default "{zone_hint}"), "activity": short verb}}.\n'
         "Return objects=[] if no person or vehicle is visible."
     )
-
-    client = genai.Client(api_key=api_key)
-    time.sleep(config.LLM_SLEEP_SEC)
-    resp = client.models.generate_content(
-        model=config.GEMINI_MODEL,
-        contents=[
-            types.Part.from_bytes(data=jpeg_bytes, mime_type="image/jpeg"),
-            prompt,
+    payload = {
+        "model": config.GROQ_VISION_MODEL,
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": prompt},
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": f"data:image/jpeg;base64,{base64.b64encode(jpeg_bytes).decode('ascii')}"},
+                    },
+                ],
+            }
         ],
-        config=types.GenerateContentConfig(
-            temperature=0.1,
-            response_mime_type="application/json",
-        ),
+        "temperature": 0.1,
+        "response_format": {"type": "json_object"},
+    }
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        config.GROQ_API_URL,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "drone-analyst/1.0",
+        },
+        method="POST",
     )
-    parsed = json.loads(resp.text)
+    time.sleep(config.LLM_SLEEP_SEC)
+    with urllib.request.urlopen(req, timeout=config.LLM_TIMEOUT_SEC) as resp:
+        response = json.loads(resp.read().decode("utf-8"))
+    content = response["choices"][0]["message"]["content"]
+    parsed = json.loads(content)
     cache_path.write_text(json.dumps(parsed, indent=2), encoding="utf-8")
     return parsed
 
@@ -91,7 +108,7 @@ def convert_video_to_scenario(
     start_hour: int = 12,
     diff_threshold: float = 3.0,
 ) -> Path:
-    """Sample 1 fps frames, skip near-identical frames, describe via Gemini, and write scenario JSON."""
+    """Sample 1 fps frames, skip near-identical frames, describe via Groq vision, and write scenario JSON."""
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
         raise FileNotFoundError(f"Could not open video: {video_path}")
@@ -124,7 +141,7 @@ def convert_video_to_scenario(
             if not ok_enc:
                 continue
 
-            vlm_data = _describe_frame_with_gemini(buf.tobytes(), zone_hint=zone)
+            vlm_data = _describe_frame_with_groq(buf.tobytes(), zone_hint=zone)
             hh = (start_hour + sim_minute // 60) % 24
             mm = sim_minute % 60
             ts = f"{hh:02d}:{mm:02d}"

@@ -89,10 +89,10 @@ MAX_ALT_M: float = 120.0
 
 SEVERITY_LEVELS: Tuple[str, ...] = ("info", "low", "medium", "high", "critical")
 
-# --- LLM Settings (Groq primary, Gemini optional, deterministic fallback) ---
+# --- LLM Settings (Groq, deterministic fallback) ---
 GROQ_MODEL: str = "llama-3.3-70b-versatile"
+GROQ_VISION_MODEL: str = "meta-llama/llama-4-scout-17b-16e-instruct"
 GROQ_API_URL: str = "https://api.groq.com/openai/v1/chat/completions"
-GEMINI_MODEL: str = "gemini-2.5-flash"
 LLM_TIMEOUT_SEC: int = 15
 LLM_SLEEP_SEC: float = 1.0
 
@@ -117,15 +117,6 @@ def get_groq_api_key() -> Optional[str]:
     return _read_secret_or_env("GROQ_API_KEY")
 
 
-def get_gemini_api_key() -> Optional[str]:
-    """Return GEMINI_API_KEY from environment or Streamlit secrets, else None."""
-    return _read_secret_or_env("GEMINI_API_KEY")
-
-
 def get_active_llm_provider() -> Optional[str]:
-    """Return 'groq', 'gemini', or None when no API key is configured."""
-    if get_groq_api_key():
-        return "groq"
-    if get_gemini_api_key():
-        return "gemini"
-    return None
+    """Return 'groq' when a Groq API key is configured, otherwise None."""
+    return "groq" if get_groq_api_key() else None

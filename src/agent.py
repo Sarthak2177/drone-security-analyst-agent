@@ -1,4 +1,4 @@
-"""Grounded Q&A agent (Gemini tool-calling + deterministic fallback) and patrol summary."""
+"""Grounded Q&A agent (Groq tool-calling + deterministic fallback) and patrol summary."""
 
 from __future__ import annotations
 
@@ -419,7 +419,7 @@ def summarize_scenario(
     alerts: List[Alert],
     use_llm: bool = True,
 ) -> Dict[str, str]:
-    """Return a one-sentence scenario summary (cached Gemini or deterministic fallback)."""
+    """Return a one-sentence scenario summary (cached Groq or deterministic fallback)."""
     cache_name = f"summary_{scenario_id}"
     fallback = build_fallback_summary(scenario_id, title, frame_count, memory, alerts)
 

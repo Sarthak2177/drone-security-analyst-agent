@@ -75,10 +75,8 @@ def _render_sidebar(results: Dict[str, PipelineResult]) -> str:
     provider = config.get_active_llm_provider()
     if provider == "groq":
         st.sidebar.success(f"LLM Mode: Groq ({config.GROQ_MODEL} + fallback)")
-    elif provider == "gemini":
-        st.sidebar.success(f"LLM Mode: Gemini ({config.GEMINI_MODEL} + fallback)")
     else:
-        st.sidebar.info("LLM Mode: Deterministic Fallback (no API key)")
+        st.sidebar.info("LLM Mode: Deterministic Fallback (no GROQ_API_KEY)")
 
     with st.sidebar.expander("Configured Thresholds", expanded=False):
         st.markdown(
